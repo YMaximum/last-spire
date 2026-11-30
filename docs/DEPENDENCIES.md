@@ -26,6 +26,13 @@ stay on the 22.x line so type checking cannot approve APIs absent from productio
   project commands. These actions require a runner supporting the Node 24 action
   runtime (at least 2.327.1). Keep immutable action pins, read-only job permissions,
   disabled credential persistence, and explicit dependency-cache opt-out.
+- The Vitest DOM environment requires happy-dom 21.0.4 or later. Versions
+  17.0.0–21.0.3 are affected by
+  [GHSA-834v-8h66-3h79](https://github.com/advisories/GHSA-834v-8h66-3h79), an
+  incomplete fix for CVE-2026-33943 in which an unsanitized import alias can lead
+  to host code execution. happy-dom is a development/test dependency only and is
+  not shipped in the browser bundle or the account API. The 21.0.4 patch release
+  has the same dependencies as 21.0.3.
 
 ## Dependabot policy
 

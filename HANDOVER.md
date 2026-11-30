@@ -4,36 +4,35 @@ Public-safe: branch, tickets, decisions and next steps only.
 
 ## State
 
-- Branch `claude/kind-archimedes-84rt1x`, based on `main` at `e9306b4` (happy-dom 21.0.4 fix merged).
-- Phase 1 (adopt the Claude workflow) is committed on this branch and waiting for a PR and the user's review.
-- Cloud environment `last-spire` installs dependencies with `npm ci` at session start.
+- Branch `claude/kind-archimedes-84rt1x` (based on `main` at `e9306b4`), open as PR #46 "chore: adopt Claude workflow". All checks passed.
+- On the branch: Claude workflow files, Matt Pocock's skills vendored in `.claude/skills/`, and `.mcp.json` with the PixelLab MCP server (placeholder token).
+- Cloud environment `last-spire` runs `npm ci` at session start and allows `api.pixellab.ai` and `www.pixellab.ai`.
 
 ## In flight
 
-- **Phase 1 PR**: CLAUDE.md, docs/claude/, docs/codebase/, .claude/ agents and skill, tracker conventions; removes AGENTS.md. Resume by checking the PR's review comments.
+- **PR #46**: waiting for the user's review and squash merge. Resume by reading its review comments.
 
 ## Next steps
 
-Phase 2, the PixelLab visual revamp. Decisions dated 2026-11-30:
-- Enemies first, then bosses, then spire/towers, then arena tiles, then icons (optional).
-- 32px top-down sprites, 64px for bosses, nearest-neighbour scaling, 4 directions with idle/walk.
-- A style bible (`docs/art/style.md`) and one approved reference sprite come first, and a contact sheet is approved before integration.
-- A cosmetic setting "Art style: Sprites / Classic", with Sprites as the default. Classic is the fallback, including when an image fails to load. PNGs go in `public/sprites/` with a manifest recording prompt, seed and date.
-- There must be no simulation or save-rule impact. The render hook goes in `src/render/battle.ts` (see docs/codebase/render.md).
+Phase 2, the PixelLab sprite revamp. The spec is #47; its decisions comment is dated 2026-11-30.
 
-Steps:
-1. The spec issue and ticket issues for Phase 2: created after the user approves the list.
-2. Environment: allow `api.pixellab.ai` (and `www.pixellab.ai`), and save the PixelLab token as a network secret. Both are approval prompts.
-3. Add `.mcp.json` with the `pixellab` HTTP server and a placeholder Bearer token, then start a fresh session so it loads.
-4. Ticket 1: the style bible and reference sprite.
+1. #48 Art style bible + swarmer reference sprite. **Start here** once the PixelLab token is saved and `main` has #46 merged. Branch `claude/48-art-style-bible`.
+2. #49 Sprite pipeline + swarmers (tracer bullet). Blocked by #48.
+3. #50 Remaining regular enemies. Blocked by #49.
+4. #51 Bosses at 64px. Blocked by #49.
+5. #52 Spire and tower sprites. Blocked by #49.
+6. #53 Arena ground tileset. Blocked by #49.
+
+To verify the PixelLab tools in a new session, they should appear as `mcp__pixellab__*`. If they don't, check that the token is saved for `api.pixellab.ai` and that the session's branch includes `.mcp.json`.
 
 ## Waiting on the user
 
-- Review the Phase 1 PR.
-- Confirm that a fresh session lists Matt Pocock's skills (`grill-me`, `to-spec`, `to-tickets`, `tdd`). If not, install them with `/plugin`.
-- The PixelLab API token, entered through the secure credential form, never in chat.
+- Review and merge PR #46.
+- Save the PixelLab API token as a network secret: the cloud environment menu (`last-spire`) → Edit → Network secrets, host `api.pixellab.ai`, header `Authorization: Bearer <token>`. Then start a new session. Never paste the token into chat.
+- Create the labels `ready-for-agent` (5e5eea), `needs-triage` (f6b100) and `blocked` (db2828). The session's GitHub tools can't create labels. Once they exist, Claude labels #48–#53.
 
 ## Gotchas
 
-- `src/legacy/` is frozen, and `src/render/arena.ts` is shared with it.
+- `src/legacy/` is frozen, and `src/render/arena.ts` is shared with it, so sprite hooks go in `src/render/battle.ts`.
 - `docs/plans/` is a private path for `check:public`; specs go in GitHub Issues.
+- `grill-me`, `to-spec` and `to-tickets` run only when the user invokes them.

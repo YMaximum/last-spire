@@ -19,9 +19,11 @@ describe → grill → spec → tickets → implement → PR → grill on review
 
 ## Skills
 
-Matt Pocock's skills are enabled for the project in `.claude/settings.json`
-(`mattpocock-skills@claude-plugins-official`). If they don't load, install them with
-`/plugin` and use the fallbacks below.
+Matt Pocock's skills are vendored in `.claude/skills/` from mattpocock/skills@255351f
+(MIT, see `.claude/skills/MATT-POCOCK-LICENSE`), so every session, cloud ones included,
+loads them. Each copy notes its local changes at the top. `grill-me`, `to-spec` and
+`to-tickets` run only when the user invokes them (for example `/grill-me`). To update the
+copies, re-copy from upstream and keep the local-change notes.
 
 | Role | Skill | Fallback if missing |
 | --- | --- | --- |

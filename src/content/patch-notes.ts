@@ -12,6 +12,19 @@ export interface PatchNote {
 
 export const PATCH_NOTES: readonly PatchNote[] = [
   {
+    id: 'sprite-art-swarmers',
+    title: 'The swarm takes shape',
+    summary: 'Swarmers are now hand-finished pixel sprites that skitter toward the spire.',
+    changes: [
+      'Swarmers appear as clockwork beetles that face where they are heading, with a walking cycle and an idle hum when they stop.',
+      'Choose Settings → Art style to switch between the new Sprites look and the Classic drawings. The choice is kept in this browser.',
+      'Reduced motion holds each sprite still. If a sprite cannot load, that enemy is drawn in the Classic style.',
+      'Other enemies keep their current look.',
+    ],
+    compatibility:
+      'Presentation only. No changes to combat balance, timing, RNG, saves, rewards, or leaderboard editions. Classic and pre-XP rules are unchanged.',
+  },
+  {
     id: 'boss-strike-forecast',
     title: 'Read the coming strike',
     summary: 'Boss forecasts put burst timing and defensive choices beside your tower health.',

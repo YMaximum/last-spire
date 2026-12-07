@@ -63,6 +63,8 @@ const hash = (n: number): number => {
 };
 const clamp = (n: number, a: number, b: number): number => Math.max(a, Math.min(b, n));
 type Context = CanvasRenderingContext2D;
+/** Paints an enemy body centred on the origin of a translated context; false means "draw classic". */
+export type EnemyBodyPainter = (c: Context, e: Enemy, size: number) => boolean;
 function rect(c: Context, x: number, y: number, w: number, h: number, color: string) {
   c.fillStyle = color;
   c.fillRect(Math.round(x), Math.round(y), w, h);
@@ -1180,7 +1182,18 @@ export class ArenaRenderer {
     return canvas;
   }
 
-  private enemy(c: Context, e: Enemy, time: number, settings: Settings) {
+  /**
+   * `drawBody` (current renderer only; legacy modes never pass it) may paint the body itself
+   * in the translated, bobbed context and return true; shadow, telegraphs, status marks and
+   * the health bar stay shared. Omitted or returning false paints the classic body.
+   */
+  private enemy(
+    c: Context,
+    e: Enemy,
+    time: number,
+    settings: Settings,
+    drawBody?: EnemyBodyPainter,
+  ) {
     const radius = e.radius || 12,
       size = radius * 3.2,
       bob = settings.reducedMotion || e.stun > 0 ? 0 : Math.sin(time * e.speed * 0.11 + e.id) * 1.5;
@@ -1199,8 +1212,10 @@ export class ArenaRenderer {
     }
     c.save();
     c.translate(e.x, e.y + bob);
-    if (e.kind === 'runner' && e.x > CX) c.scale(-1, 1);
-    c.drawImage(this.enemySprite(e.kind), -size / 2, -size / 2, size, size);
+    if (!drawBody?.(c, e, size)) {
+      if (e.kind === 'runner' && e.x > CX) c.scale(-1, 1);
+      c.drawImage(this.enemySprite(e.kind), -size / 2, -size / 2, size, size);
+    }
     c.restore();
     if (e.chill > 0) {
       circle(c, e.x, e.y, radius + 3, '#a6e8f0aa', 1);

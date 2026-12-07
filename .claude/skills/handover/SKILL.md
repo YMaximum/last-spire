@@ -6,7 +6,7 @@ description: Record in-flight state in HANDOVER.md and stop, so a fresh session 
 # Handover
 
 1. Stop launching new work. Let nearly finished subagents finish; note the rest as in flight.
-2. Collect facts; do not guess: `git status --short`, current branch, `git log --oneline -5`, open PRs (GitHub MCP tools), and in-progress issues with their last decision.
+2. Collect facts; do not guess: `git status --short`, current branch, `git log --oneline -5`, open PRs (`gh api repos/YMaximum/last-spire/pulls`), and in-progress issues with their last decision.
 3. Update `HANDOVER.md`, newest state at the top: State, In flight (with how to resume each item), Waiting on the user, Gotchas. Update the "last update" date.
 4. Update Next steps and remove finished items.
 5. Add a short "Progress" comment on each in-progress GitHub issue.

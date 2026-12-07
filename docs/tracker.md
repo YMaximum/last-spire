@@ -1,6 +1,12 @@
 # Tracker: GitHub Issues
 
-Repository: YMaximum/last-spire. In cloud sessions, use the GitHub MCP tools; there is no `gh` CLI.
+Repository: YMaximum/last-spire. In cloud sessions use `gh api` REST calls. `gh pr`, `gh issue` and `gh label` fail because GraphQL is refused there. Examples:
+
+- List ready work: `gh api 'repos/YMaximum/last-spire/issues?labels=ready-for-agent&state=open'`
+- Comment: `gh api -X POST repos/YMaximum/last-spire/issues/<n>/comments -f body=...`
+- Label: `gh api -X POST repos/YMaximum/last-spire/issues/<n>/labels -f 'labels[]=blocked'`
+- Open a PR: `gh api -X POST repos/YMaximum/last-spire/pulls -f title=... -f head=<branch> -f base=main -F body=@<file>`
+- CI: `gh api repos/YMaximum/last-spire/commits/<sha>/check-runs`
 
 ## Labels
 

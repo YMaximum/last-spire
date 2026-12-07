@@ -4,7 +4,7 @@ description: "Turn the current conversation into a spec and publish it to the pr
 disable-model-invocation: true
 ---
 
-> Vendored from mattpocock/skills@255351f (MIT; see ../MATT-POCOCK-LICENSE). Local change: the tracker is configured in docs/tracker.md (GitHub Issues on YMaximum/last-spire via the GitHub MCP tools; no gh CLI). Glossary: docs/codebase/glossary.md. Never write specs under docs/plans/ (private path).
+> Vendored from mattpocock/skills@255351f (MIT; see ../MATT-POCOCK-LICENSE). Local change: the tracker is configured in docs/tracker.md (GitHub Issues on YMaximum/last-spire via `gh api` REST). Glossary: docs/codebase/glossary.md. Never write specs under docs/plans/ (private path).
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 

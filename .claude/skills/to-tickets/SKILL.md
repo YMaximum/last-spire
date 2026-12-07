@@ -4,7 +4,7 @@ description: Break a plan, spec, or the current conversation into a set of trace
 disable-model-invocation: true
 ---
 
-> Vendored from mattpocock/skills@255351f (MIT; see ../MATT-POCOCK-LICENSE). Local change: the tracker is configured in docs/tracker.md (GitHub Issues via the GitHub MCP tools). Each ticket names its docs/codebase/ area. Glossary: docs/codebase/glossary.md.
+> Vendored from mattpocock/skills@255351f (MIT; see ../MATT-POCOCK-LICENSE). Local change: the tracker is configured in docs/tracker.md (GitHub Issues via `gh api` REST). Each ticket names its docs/codebase/ area. Glossary: docs/codebase/glossary.md.
 
 # To Tickets
 

@@ -61,7 +61,7 @@ Before touching an area that has no map yet, write its map with
 - `src/legacy/` is frozen. It resumes old saves, and its seeded hashes must not change. Don't reskin or refactor it.
 - The simulation is deterministic and independent of rendering. Cosmetic settings (including art style) must never change damage, timing, RNG or entity limits.
 - `scripts/check-public.mjs` fails on tracked files under `.private/`, `docs/plans/`, `reports/` and other private paths, and on absolute home-directory paths. Specs go in GitHub Issues; analysis output stays in ignored `.private/`.
-- Cloud sessions have no `gh` CLI. Use the GitHub MCP tools for issues and PRs.
+- GitHub in cloud sessions: only `gh api` REST works (GraphQL is refused, so `gh pr`/`gh issue` fail). See [docs/tracker.md](docs/tracker.md).
 - QA screenshots never go into Git. Share them in chat.
 
 <sub>Adopted from YMaximum/claude-workflow-kit on 2026-11-30; replaces the former Codex AGENTS.md.</sub>

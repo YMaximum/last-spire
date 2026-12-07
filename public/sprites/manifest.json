@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "styleGuide": "docs/art/style.md",
+  "sprites": [
+    {
+      "id": "enemy.swarmer",
+      "role": "style-reference",
+      "kind": "swarmer",
+      "size": [32, 32],
+      "view": "high top-down",
+      "frames": {
+        "south": "enemies/swarmer/south.png"
+      },
+      "palette": ["#142c31", "#2a4940", "#3d6762", "#739d86", "#b1c999", "#c5b27b", "#ffdc8c"],
+      "source": {
+        "generator": "PixelLab create_image_pro_flash",
+        "seed": 1,
+        "date": "2026-12-07",
+        "prompt": "Single small enemy sprite for a top-down tower-defense game, seen from a high top-down camera, facing south toward the viewer. \"Swarmer\": a tiny arcane clockwork beetle construct. Rounded hexagonal shell plate with a central darker seam, four thin jointed mechanical legs splayed out (two forward, two back), small brass rivets at the leg joints, one glowing gold rune-eye at the front of the shell. Clean readable silhouette, 1px dark teal outline, simple two-tone shading lit from the top-left. Centered, transparent background, no ground shadow, no text.",
+        "postProcess": "Edge-light rule: 24 leg pixels recoloured #2a4940 -> #3d6762 (exact pixel edit, no regeneration)."
+      },
+      "approved": "2026-12-07, issue #48"
+    }
+  ]
+}

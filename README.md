@@ -1,6 +1,6 @@
 # Last Spire — The Runeforged Age
 
-Repository agreements are in [AGENTS.md](AGENTS.md). For reviewed PRs, isolated CI, manual publishing, rollback, and moving a localhost save, see [the release runbook](docs/RELEASING.md).
+Repository agreements are in [CLAUDE.md](CLAUDE.md), with details in [docs/claude/](docs/claude/workflow.md). For reviewed PRs, isolated CI, manual publishing, rollback, and moving a localhost save, see [the release runbook](docs/RELEASING.md).
 
 See [SECURITY.md](SECURITY.md) for safe publication, development boundaries, release checks, and private vulnerability reporting.
 

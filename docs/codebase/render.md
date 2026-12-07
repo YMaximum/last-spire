@@ -35,6 +35,13 @@ is 1000×800, centred on (500, 400) and scaled to fit the canvas.
 - Detail and intensity follow `settings.effects`, `settings.intensity` and `reducedMotion`, which are presentation only.
 - Enemy size comes from `radius` in `src/content/enemies.ts`: 9 for swarmers, 13 armored, 19 elites, about 29–35 bosses.
 
+## Sprite assets
+
+PixelLab sprites live in `public/sprites/` (served as `/sprites/…`), listed in
+`public/sprites/manifest.json` with their provenance. The look they must match, and the
+generation recipe, are in [docs/art/style.md](../art/style.md). So far only the swarmer
+reference (`enemies/swarmer/south.png`) exists, and nothing draws it yet (#49).
+
 ## Planned sprite hook
 
 Add sprites at the enemy and tower dispatch in `battle.ts`, falling back to the existing

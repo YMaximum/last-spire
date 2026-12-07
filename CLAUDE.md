@@ -51,6 +51,7 @@ Endless rankings). Visuals are drawn in code today; a PixelLab sprite revamp is 
 | Codebase overview | [docs/codebase/README.md](docs/codebase/README.md) |
 | Simulation (`src/game/`) | [docs/codebase/game.md](docs/codebase/game.md) |
 | Rendering and sprites (`src/render/`) | [docs/codebase/render.md](docs/codebase/render.md) |
+| Generating or reviewing art (PixelLab) | [docs/art/style.md](docs/art/style.md) |
 | Saves (`src/persistence/`) | [docs/codebase/persistence.md](docs/codebase/persistence.md) |
 
 Before touching an area that has no map yet, write its map with

@@ -1,25 +1,117 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "styleGuide": "docs/art/style.md",
   "sprites": [
     {
       "id": "enemy.swarmer",
-      "role": "style-reference",
       "kind": "swarmer",
       "size": [32, 32],
       "view": "high top-down",
       "frames": {
-        "south": "enemies/swarmer/south.png"
+        "south": "enemies/swarmer/south.png",
+        "east": "enemies/swarmer/east.png",
+        "north": "enemies/swarmer/north.png",
+        "west": "enemies/swarmer/west.png"
+      },
+      "animations": {
+        "walk": {
+          "fps": 10,
+          "frames": {
+            "south": [
+              "enemies/swarmer/walk/south/0.png",
+              "enemies/swarmer/walk/south/1.png",
+              "enemies/swarmer/walk/south/2.png",
+              "enemies/swarmer/walk/south/3.png",
+              "enemies/swarmer/walk/south/4.png",
+              "enemies/swarmer/walk/south/5.png",
+              "enemies/swarmer/walk/south/6.png",
+              "enemies/swarmer/walk/south/7.png"
+            ],
+            "east": [
+              "enemies/swarmer/walk/east/0.png",
+              "enemies/swarmer/walk/east/1.png",
+              "enemies/swarmer/walk/east/2.png",
+              "enemies/swarmer/walk/east/3.png",
+              "enemies/swarmer/walk/east/4.png",
+              "enemies/swarmer/walk/east/5.png",
+              "enemies/swarmer/walk/east/6.png",
+              "enemies/swarmer/walk/east/7.png"
+            ],
+            "north": [
+              "enemies/swarmer/walk/north/0.png",
+              "enemies/swarmer/walk/north/1.png",
+              "enemies/swarmer/walk/north/2.png",
+              "enemies/swarmer/walk/north/3.png",
+              "enemies/swarmer/walk/north/4.png",
+              "enemies/swarmer/walk/north/5.png",
+              "enemies/swarmer/walk/north/6.png",
+              "enemies/swarmer/walk/north/7.png"
+            ],
+            "west": [
+              "enemies/swarmer/walk/west/0.png",
+              "enemies/swarmer/walk/west/1.png",
+              "enemies/swarmer/walk/west/2.png",
+              "enemies/swarmer/walk/west/3.png",
+              "enemies/swarmer/walk/west/4.png",
+              "enemies/swarmer/walk/west/5.png",
+              "enemies/swarmer/walk/west/6.png",
+              "enemies/swarmer/walk/west/7.png"
+            ]
+          }
+        },
+        "idle": {
+          "fps": 6,
+          "frames": {
+            "south": [
+              "enemies/swarmer/idle/south/0.png",
+              "enemies/swarmer/idle/south/1.png",
+              "enemies/swarmer/idle/south/2.png",
+              "enemies/swarmer/idle/south/3.png"
+            ],
+            "east": [
+              "enemies/swarmer/idle/east/0.png",
+              "enemies/swarmer/idle/east/1.png",
+              "enemies/swarmer/idle/east/2.png",
+              "enemies/swarmer/idle/east/3.png"
+            ],
+            "north": [
+              "enemies/swarmer/idle/north/0.png",
+              "enemies/swarmer/idle/north/1.png",
+              "enemies/swarmer/idle/north/2.png",
+              "enemies/swarmer/idle/north/3.png"
+            ],
+            "west": [
+              "enemies/swarmer/idle/west/0.png",
+              "enemies/swarmer/idle/west/1.png",
+              "enemies/swarmer/idle/west/2.png",
+              "enemies/swarmer/idle/west/3.png"
+            ]
+          }
+        }
       },
       "palette": ["#142c31", "#2a4940", "#3d6762", "#739d86", "#b1c999", "#c5b27b", "#ffdc8c"],
       "source": {
-        "generator": "PixelLab create_image_pro_flash",
-        "seed": 1,
-        "date": "2026-12-07",
-        "prompt": "Single small enemy sprite for a top-down tower-defense game, seen from a high top-down camera, facing south toward the viewer. \"Swarmer\": a tiny arcane clockwork beetle construct. Rounded hexagonal shell plate with a central darker seam, four thin jointed mechanical legs splayed out (two forward, two back), small brass rivets at the leg joints, one glowing gold rune-eye at the front of the shell. Clean readable silhouette, 1px dark teal outline, simple two-tone shading lit from the top-left. Centered, transparent background, no ground shadow, no text.",
-        "postProcess": "Edge-light rule: 24 leg pixels recoloured #2a4940 -> #3d6762 (exact pixel edit, no regeneration)."
+        "reference": {
+          "generator": "PixelLab create_image_pro_flash",
+          "seed": 1,
+          "date": "2026-12-07",
+          "prompt": "Single small enemy sprite for a top-down tower-defense game, seen from a high top-down camera, facing south toward the viewer. \"Swarmer\": a tiny arcane clockwork beetle construct. Rounded hexagonal shell plate with a central darker seam, four thin jointed mechanical legs splayed out (two forward, two back), small brass rivets at the leg joints, one glowing gold rune-eye at the front of the shell. Clean readable silhouette, 1px dark teal outline, simple two-tone shading lit from the top-left. Centered, transparent background, no ground shadow, no text.",
+          "postProcess": "Edge-light rule: 24 leg pixels recoloured #2a4940 -> #3d6762 (exact pixel edit, no regeneration)."
+        },
+        "rotations": {
+          "generator": "PixelLab create_character (v3, reference image = the approved south frame, 4 directions)",
+          "date": "2026-12-07",
+          "note": "south is the approved reference, unchanged"
+        },
+        "animations": {
+          "generator": "PixelLab animate_character (pixminimax, style palette locked)",
+          "date": "2026-12-07",
+          "walk": "skittering mechanical walk, four thin legs stepping in quick alternating pairs, shell stays level (8 frames)",
+          "idle": "idle hum: standing still, shell rising and settling slightly, gold rune-eye pulsing (4 frames)"
+        },
+        "postProcess": "Nearest-palette remap (15 px, rotations only), then the edge-light rule: deep-tone #2a4940 pixels outside a 3x3 morphological opening of the alpha mask (thin limbs) recoloured to mid tone #3d6762 (26 px across all frames)."
       },
-      "approved": "2026-12-07, issue #48"
+      "approved": "Reference 2026-12-07 (issue #48); rotations and animations 2026-12-07 (issue #49)"
     }
   ]
 }

@@ -1,4 +1,5 @@
-import { ArenaRenderer } from './arena';
+import { ArenaRenderer, type EnemyBodyPainter } from './arena';
+import { drawSpriteBody, type ArtStyle, type SpriteAtlas } from './sprites';
 import type { Enemy, RunState as LegacyRun, Settings, TowerId } from '../model/shared';
 import type { AreaEffect, Element, ProjectileV2, RunV2, SettingsV2, VisualV2 } from '../game/types';
 import { FUSIONS, FUSION_BY_ID, WEAPON_BY_ID, type FusionDefinition } from '../content/catalog';
@@ -84,7 +85,7 @@ function gem(c: Ctx, r: number, fill: string, rim = '#fff3d9') {
 interface PixelScene {
   background: HTMLCanvasElement | null;
   tower(c: Ctx, id: TowerId, time: number, buff: boolean, glow: boolean): void;
-  enemy(c: Ctx, e: Enemy, time: number, settings: Settings): void;
+  enemy(c: Ctx, e: Enemy, time: number, settings: Settings, drawBody?: EnemyBodyPainter): void;
 }
 
 /** Canvas-only presentation; all combat dimensions and timings come from state. */
@@ -111,6 +112,17 @@ export class BattleRenderer {
   private glowBudget = 0;
   private fieldDetails = 0;
   private terrainPattern: CanvasPattern | null = null;
+  private sprites: SpriteAtlas | null = null;
+  private artStyle: ArtStyle = 'sprites';
+  private spriteReducedMotion = false;
+  /** Draws the sprite body when the style is Sprites and a frame is loaded; else classic. */
+  private readonly spriteBody: EnemyBodyPainter = (c, e, size) => {
+    if (this.artStyle !== 'sprites' || !this.sprites) return false;
+    const img = this.sprites.frame(e, this.time, this.spriteReducedMotion);
+    if (!img) return false;
+    drawSpriteBody(c, img, size);
+    return true;
+  };
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     const ctx = canvas.getContext('2d', { alpha: false });
@@ -123,6 +135,12 @@ export class BattleRenderer {
       typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => this.resize());
     this.resizeObserver?.observe(canvas);
     this.resize();
+  }
+
+  /** Cosmetic only: switches enemy bodies between PixelLab sprites and the classic painter. */
+  setSprites(atlas: SpriteAtlas | null, style: ArtStyle): void {
+    this.sprites = atlas;
+    this.artStyle = style;
   }
 
   resize(): void {
@@ -147,6 +165,7 @@ export class BattleRenderer {
     const c = this.ctx;
     this.detail = settings.effects === 'high';
     this.motion = !settings.reducedMotion;
+    this.spriteReducedMotion = settings.reducedMotion;
     this.time = this.motion ? s.time : 0;
     this.intensity =
       settings.intensity === 'subtle' ? 0.48 : settings.intensity === 'spectacular' ? 1.12 : 0.76;
@@ -223,7 +242,7 @@ export class BattleRenderer {
     for (const enemy of enemies) {
       if (hasEncounterSprite(enemy))
         drawEncounterSprite(c, enemy, this.time, settings.reducedMotion);
-      else this.pixel.enemy(c, enemy, this.time, settings);
+      else this.pixel.enemy(c, enemy, this.time, settings, this.spriteBody);
     }
     if (s.shield > 0) this.shield(c, CX, CY - 15, 61, TOWERS[s.tower], clamp(s.shield / s.maxHp));
     for (const v of feedback) if (this.isForeground(v)) this.visual(c, v);
